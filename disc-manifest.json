@@ -1,0 +1,13 @@
+{
+  "title": "The Amazing Spider-Man",
+  "title_id": "415608B5",
+  "version": "0.0.0.6",
+  "discs": {
+    "1": {
+      "media_id": "63461509",
+      "executables": {
+        "default.xex": "7b10cddd19ea8ceb923581dddc9642bbf1c3c76301d34144d61851dc8ab4edf2"
+      }
+    }
+  }
+}

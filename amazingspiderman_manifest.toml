@@ -1,0 +1,24 @@
+template_dir = "templates"
+
+[project]
+name = "amazingspiderman"
+sdk_version = "0.13.1"
+game_root = "input"
+
+# Version 0.0.0.6, media 63461509. Every address below belongs to the executable whose hash is
+# pinned in disc-manifest.json.
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+# C runtime setjmp/longjmp, found by their register save and restore (std r13,152(r3) /
+# ld r13,152(r7)) before the first run.
+setjmp_address = 0x82BF6C80
+longjmp_address = 0x82BF6750
+
+# sub_82988950 (Direct3D) dispatches through a byte table at 0x82011488 with no bounds check.
+# The table holds 9 entries and 7 bytes of padding; codegen also read the double behind it
+# (3F69A5C3...) as three more entries, one of them a null target.
+[[entrypoint.switch_tables]]
+address = 0x82988A7C
+register = 10
+labels = [0x82988B04, 0x82988B10, 0x82988B1C, 0x82988B28, 0x82988B34, 0x82988B40, 0x82988B4C, 0x82988B58, 0x82988B68, 0x82988A80, 0x82988A80, 0x82988A80, 0x82988A80, 0x82988A80, 0x82988A80, 0x82988A80]
