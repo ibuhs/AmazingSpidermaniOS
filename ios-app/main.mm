@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -30,7 +31,7 @@ std::vector<std::string> g_shader_store_seeding;
 class AmazingSpidermanApp final : public rex::app::TitleApp {
  public:
   AmazingSpidermanApp() : TitleApp("amazingspiderman", kPPCImageConfig) {
-    amazingspiderman::PreferSynchronousShaderCompilation();
+    amazingspiderman::ConfigureShaders(background_shaders::Enabled(amazingspiderman::kBackgroundByDefault));
   }
 
  protected:

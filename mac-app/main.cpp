@@ -10,7 +10,9 @@ void StartInputScript();  // input_script.cpp
 class AmazingSpidermanApp : public rex::app::TitleApp {
  public:
   AmazingSpidermanApp() : TitleApp("amazingspiderman", kPPCImageConfig) {
-    amazingspiderman::PreferSynchronousShaderCompilation();
+    // AMAZINGSPIDERMAN_BACKGROUND_SHADERS=1 or 0 stands for the switch in the iOS app's settings.
+    const char* background = std::getenv("AMAZINGSPIDERMAN_BACKGROUND_SHADERS");
+    amazingspiderman::ConfigureShaders(background ? *background == '1' : amazingspiderman::kBackgroundByDefault);
   }
 
  protected:
